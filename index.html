@@ -3,102 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHANGE: Shop Name</title>
+<title>CHANGE: BELLISH COLLECTIONS</title>
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Arial,sans-serif;color:#222;background:#f5f5f5}
-  header{background:#111;color:#fff;text-align:center;padding:36px 16px}
-  header h1{margin:0;font-size:2rem;letter-spacing:1px}
-  header p{margin:6px 0 0;color:#ddd}
-  .tabs{background:#fff;text-align:center;padding:12px 6px;position:sticky;top:0;box-shadow:0 1px 4px #0002}
-  .tabs button{border:1px solid #111;background:#fff;color:#111;padding:8px 14px;border-radius:20px;margin:3px;font-weight:bold}
-  .tabs button.on{background:#111;color:#fff}
-  section{max-width:900px;margin:auto;padding:20px 14px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
-  .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px #0002;text-align:center}
-  .pic{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:4rem;background:#eee}
-  .info{padding:10px}
-  .info b{display:block}
-  .tag{font-size:.8rem;color:#777}
-  .price{font-weight:bold;margin:4px 0}
-  .order{display:block;background:#25d366;color:#fff;text-decoration:none;padding:8px;border-radius:8px;font-size:.9rem}
-  .contact{background:#fff;border-radius:12px;padding:18px;text-align:center}
-  .wa{display:block;background:#25d366;color:#fff;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px}
-  footer{background:#111;color:#fff;text-align:center;padding:20px;margin-top:20px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#121212;color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#0a0a0a;border-bottom:1px solid #333}
+.logo{font-size:1.6rem;font-weight:bold;color:#8fd3a8}
+.icon{background:none;border:0;color:#fff;font-size:1.7rem}
+.search{margin:14px 16px}
+.search input{width:100%;padding:14px;border-radius:10px;border:1px solid #555;background:#0a0a0a;color:#fff;font-size:1rem}
+.tabs{display:flex;overflow-x:auto;gap:22px;padding:6px 16px 4px;border-bottom:1px solid #333}
+.tabs button{background:none;border:0;color:#fff;font-size:1rem;padding:8px 0;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs button.on{border-bottom-color:#8fd3a8}
+h2{margin:22px 16px 10px}
+.row{display:flex;overflow-x:auto;gap:14px;padding:0 16px 8px}
+.card{flex:0 0 220px}
+.pic{background:#fff;border-radius:14px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative}
+.tag{position:absolute;left:10px;bottom:10px;background:#eee;color:#222;font-size:.8rem;padding:5px 8px;border-radius:6px}
+.name{margin:10px 0 4px;font-size:1.05rem}
+.sub{color:#bbb;font-size:.9rem}
+.price{font-size:1.5rem;font-weight:bold;margin:6px 0}
+.buy{display:inline-block;background:#25d366;color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:.9rem}
+#menu{display:none;position:fixed;inset:0;background:#222;overflow:auto;z-index:9}
+#menu .bar{display:flex;align-items:center;padding:14px 16px;background:#0a0a0a;border-bottom:1px solid #444}
+#menu .bar .logo{margin:0 auto}
+#menu a{display:flex;justify-content:space-between;padding:20px 16px;font-size:1.2rem;color:#fff;text-decoration:none;border-bottom:1px solid #2f2f2f}
+.contact{margin:24px 16px;background:#1d1d1d;border-radius:12px;padding:18px;text-align:center}
+.wa{display:block;background:#25d366;color:#fff;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px}
+footer{text-align:center;color:#888;padding:20px}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>CHANGE: Shop Name</h1>
-  <p>Shirts, sneakers and more</p>
-</header>
-
-<div class="tabs">
-  <button class="on" onclick="show('all',this)">All</button>
-  <button onclick="show('shirts',this)">Shirts</button>
-  <button onclick="show('sneakers',this)">Sneakers</button>
-  <button onclick="show('others',this)">Others</button>
+<div id="menu">
+  <div class="bar"><button class="icon" onclick="toggleMenu()">✕</button><span class="logo">CHANGE: Shop Name</span></div>
+  <div id="menulist"></div>
 </div>
 
-<section>
-  <div class="grid">
+<div class="top">
+  <button class="icon" onclick="toggleMenu()">☰</button>
+  <span class="logo">CHANGE: Shop Name</span>
+  <span style="width:30px"></span>
+</div>
 
-    <!-- CHANGE each item: emoji, name, price. Keep data-cat as shirts, sneakers or others. -->
-    <div class="card" data-cat="shirts"><div class="pic">👕</div>
-      <div class="info"><b>Plain T-Shirt</b><span class="tag">Shirts</span><div class="price">GH₵ 50</div>
-      <a class="order" href="https://wa.me/233000000000?text=I want the Plain T-Shirt">Order</a></div></div>
+<div class="search"><input id="q" placeholder="Search for shirt, sneakers, etc." oninput="search(this.value)"></div>
+<div class="tabs" id="tabs"></div>
+<div id="shop"></div>
 
-    <div class="card" data-cat="shirts"><div class="pic">👔</div>
-      <div class="info"><b>Formal Shirt</b><span class="tag">Shirts</span><div class="price">GH₵ 90</div>
-      <a class="order" href="https://wa.me/233000000000?text=I want the Formal Shirt">Order</a></div></div>
-
-    <div class="card" data-cat="shirts"><div class="pic">👕</div>
-      <div class="info"><b>Polo Shirt</b><span class="tag">Shirts</span><div class="price">GH₵ 70</div>
-      <a class="order" href="https://wa.me/233000000000?text=I want the Polo Shirt">Order</a></div></div>
-
-    <div class="card" data-cat="shirts"><div class="pic">🎽</div>
-      <div class="info"><b>Jersey</b><span class="tag">Shirts</span><div class="price">GH₵ 80</div>
-      <a class="order" href="https://wa.me/233000000000?text=I want the Jersey">Order</a></div></div>
-
-    <div class="card" data-cat="sneakers"><div class="pic">👟</div>
-      <div class="info"><b>White Sneakers</b><span class="tag">Sneakers</span><div class="price">GH₵ 200</div>
-      <a class="order" href="https://wa.me/233000000000?text=I want the White Sneakers">Order</a></div></div>
-
-    <div class="card" data-cat="sneakers"><div class="pic">👟</div>
-      <div class="info"><b>Running Sneakers</b><span class="tag">Sneakers</span><div class="price">GH₵ 250</div>
-      <a class="order" href="https://wa.me/233000000000?text=I want the Running Sneakers">Order</a></div></div>
-
-    <div class="card" data-cat="others"><div class="pic">🧢</div>
-      <div class="info"><b>Cap</b><span class="tag">Others</span><div class="price">GH₵ 30</div>
-      <a class="order" href="https://wa.me/233000000000?text=I want the Cap">Order</a></div></div>
-
-    <div class="card" data-cat="others"><div class="pic">🧦</div>
-      <div class="info"><b>Socks (pair)</b><span class="tag">Others</span><div class="price">GH₵ 15</div>
-      <a class="order" href="https://wa.me/233000000000?text=I want the Socks">Order</a></div></div>
-
-  </div>
-</section>
-
-<section>
-  <div class="contact">
-    <h3>Visit or Order</h3>
-    <p>CHANGE: Your address here<br>Open: Mon to Sat, 8am to 6pm</p>
-    <a class="wa" href="https://wa.me/233000000000">Chat on WhatsApp</a>
-  </div>
-</section>
-
-<footer>© 2026 CHANGE: Shop Name</footer>
+<div class="contact">
+  <h3>Visit or Order</h3>
+  <p>CHANGE: Your address here<br>Open: Mon to Sat, 8am to 6pm</p>
+  <a class="wa" id="wa" href="#">Chat on WhatsApp</a>
+</div>
+<footer>© 2026 CHANGE: BELLISH COLLECTIONS</footer>
 
 <script>
-function show(cat,btn){
-  document.querySelectorAll('.card').forEach(function(c){
-    c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';
+// ===== CHANGE THESE =====
+var WHATSAPP = "233551235260";   // country code, no leading zero
+var CATS = ["Shirts","Sneakers","Others"];
+var ITEMS = [
+  {n:"Plain T-Shirt",   c:"Shirts",   p:50,  e:"👕"},
+  {n:"Formal Shirt",    c:"Shirts",   p:90,  e:"👔"},
+  {n:"Polo Shirt",      c:"Shirts",   p:70,  e:"👕"},
+  {n:"Jersey",          c:"Shirts",   p:80,  e:"🎽"},
+  {n:"White Sneakers",  c:"Sneakers", p:200, e:"👟"},
+  {n:"Running Sneakers",c:"Sneakers", p:250, e:"👟"},
+  {n:"High-top Sneakers",c:"Sneakers",p:280, e:"👟"},
+  {n:"Cap",             c:"Others",   p:30,  e:"🧢"},
+  {n:"Socks (pair)",    c:"Others",   p:15,  e:"🧦"}
+];
+// ========================
+
+var current="All", term="";
+document.getElementById("wa").href="https://wa.me/"+WHATSAPP;
+
+function render(){
+  var h="";
+  CATS.forEach(function(cat){
+    if(current!=="All" && current!==cat) return;
+    var list=ITEMS.filter(function(i){
+      return i.c===cat && i.n.toLowerCase().indexOf(term)>-1;
+    });
+    if(!list.length) return;
+    h+="<h2>"+cat+"</h2><div class='row'>";
+    list.forEach(function(i){
+      h+="<div class='card'><div class='pic'>"+i.e+"<span class='tag'>In stock</span></div>"
+       +"<div class='name'>"+i.n+"</div><div class='sub'>Brand new</div>"
+       +"<div class='price'>GH₵ "+i.p+"</div>"
+       +"<a class='buy' href='https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("I want the "+i.n)+"'>Order</a></div>";
+    });
+    h+="</div>";
   });
-  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});
-  btn.classList.add('on');
+  document.getElementById("shop").innerHTML = h || "<h2>No items found</h2>";
+  var t="";
+  ["All"].concat(CATS).forEach(function(c){
+    t+="<button class='"+(c===current?"on":"")+"' onclick=\"setCat('"+c+"')\">"+c+"</button>";
+  });
+  document.getElementById("tabs").innerHTML=t;
 }
+function setCat(c){
+  current=c;
+  document.getElementById("menu").style.display="none";
+  render();
+}
+function search(v){ term=v.toLowerCase(); render(); }
+function toggleMenu(){
+  var m=document.getElementById("menu");
+  m.style.display = (m.style.display==="block") ? "none" : "block";
+}
+var ml="";
+["All"].concat(CATS).forEach(function(c){
+  ml+="<a href='#' onclick=\"setCat('"+c+"');return false;\">"+c+"<span>›</span></a>";
+});
+document.getElementById("menulist").innerHTML=ml;
+render();
 </script>
 </body>
 </html>
