@@ -3,39 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Shop</title>
+<title>CHANGE: Shop Name</title>
 <style>
-  body{margin:0;font-family:Arial,sans-serif;color:#222;line-height:1.6}
-  header{background:#0b6e4f;color:#fff;text-align:center;padding:40px 20px}
-  header h1{margin:0;font-size:2rem}
-  section{padding:30px 20px;max-width:700px;margin:auto}
-  h2{color:#0b6e4f}
-  .item{border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0}
-  .btn{display:block;background:#25d366;color:#fff;text-align:center;
-       padding:14px;border-radius:10px;text-decoration:none;font-weight:bold}
-  footer{background:#222;color:#fff;text-align:center;padding:20px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,sans-serif;color:#222;background:#f5f5f5}
+  header{background:#111;color:#fff;text-align:center;padding:36px 16px}
+  header h1{margin:0;font-size:2rem;letter-spacing:1px}
+  header p{margin:6px 0 0;color:#ddd}
+  .tabs{background:#fff;text-align:center;padding:12px 6px;position:sticky;top:0;box-shadow:0 1px 4px #0002}
+  .tabs button{border:1px solid #111;background:#fff;color:#111;padding:8px 14px;border-radius:20px;margin:3px;font-weight:bold}
+  .tabs button.on{background:#111;color:#fff}
+  section{max-width:900px;margin:auto;padding:20px 14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px #0002;text-align:center}
+  .pic{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:4rem;background:#eee}
+  .info{padding:10px}
+  .info b{display:block}
+  .tag{font-size:.8rem;color:#777}
+  .price{font-weight:bold;margin:4px 0}
+  .order{display:block;background:#25d366;color:#fff;text-decoration:none;padding:8px;border-radius:8px;font-size:.9rem}
+  .contact{background:#fff;border-radius:12px;padding:18px;text-align:center}
+  .wa{display:block;background:#25d366;color:#fff;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px}
+  footer{background:#111;color:#fff;text-align:center;padding:20px;margin-top:20px}
 </style>
 </head>
 <body>
+
 <header>
-  <h1>My Shop</h1>
-  <p>Quality goods at fair prices</p>
+  <h1>CHANGE: Shop Name</h1>
+  <p>Shirts, sneakers and more</p>
 </header>
+
+<div class="tabs">
+  <button class="on" onclick="show('all',this)">All</button>
+  <button onclick="show('shirts',this)">Shirts</button>
+  <button onclick="show('sneakers',this)">Sneakers</button>
+  <button onclick="show('others',this)">Others</button>
+</div>
+
 <section>
-  <h2>About Us</h2>
-  <p>Welcome to our shop. We serve our community with friendly service and good products.</p>
+  <div class="grid">
+
+    <!-- CHANGE each item: emoji, name, price. Keep data-cat as shirts, sneakers or others. -->
+    <div class="card" data-cat="shirts"><div class="pic">👕</div>
+      <div class="info"><b>Plain T-Shirt</b><span class="tag">Shirts</span><div class="price">GH₵ 50</div>
+      <a class="order" href="https://wa.me/233000000000?text=I want the Plain T-Shirt">Order</a></div></div>
+
+    <div class="card" data-cat="shirts"><div class="pic">👔</div>
+      <div class="info"><b>Formal Shirt</b><span class="tag">Shirts</span><div class="price">GH₵ 90</div>
+      <a class="order" href="https://wa.me/233000000000?text=I want the Formal Shirt">Order</a></div></div>
+
+    <div class="card" data-cat="shirts"><div class="pic">👕</div>
+      <div class="info"><b>Polo Shirt</b><span class="tag">Shirts</span><div class="price">GH₵ 70</div>
+      <a class="order" href="https://wa.me/233000000000?text=I want the Polo Shirt">Order</a></div></div>
+
+    <div class="card" data-cat="shirts"><div class="pic">🎽</div>
+      <div class="info"><b>Jersey</b><span class="tag">Shirts</span><div class="price">GH₵ 80</div>
+      <a class="order" href="https://wa.me/233000000000?text=I want the Jersey">Order</a></div></div>
+
+    <div class="card" data-cat="sneakers"><div class="pic">👟</div>
+      <div class="info"><b>White Sneakers</b><span class="tag">Sneakers</span><div class="price">GH₵ 200</div>
+      <a class="order" href="https://wa.me/233000000000?text=I want the White Sneakers">Order</a></div></div>
+
+    <div class="card" data-cat="sneakers"><div class="pic">👟</div>
+      <div class="info"><b>Running Sneakers</b><span class="tag">Sneakers</span><div class="price">GH₵ 250</div>
+      <a class="order" href="https://wa.me/233000000000?text=I want the Running Sneakers">Order</a></div></div>
+
+    <div class="card" data-cat="others"><div class="pic">🧢</div>
+      <div class="info"><b>Cap</b><span class="tag">Others</span><div class="price">GH₵ 30</div>
+      <a class="order" href="https://wa.me/233000000000?text=I want the Cap">Order</a></div></div>
+
+    <div class="card" data-cat="others"><div class="pic">🧦</div>
+      <div class="info"><b>Socks (pair)</b><span class="tag">Others</span><div class="price">GH₵ 15</div>
+      <a class="order" href="https://wa.me/233000000000?text=I want the Socks">Order</a></div></div>
+
+  </div>
 </section>
+
 <section>
-  <h2>Our Products</h2>
-  <div class="item"><b>Product One</b><br>Short description. Price: GH₵ 0.00</div>
-  <div class="item"><b>Product Two</b><br>Short description. Price: GH₵ 0.00</div>
-  <div class="item"><b>Product Three</b><br>Short description. Price: GH₵ 0.00</div>
+  <div class="contact">
+    <h3>Visit or Order</h3>
+    <p>CHANGE: Your address here<br>Open: Mon to Sat, 8am to 6pm</p>
+    <a class="wa" href="https://wa.me/233000000000">Chat on WhatsApp</a>
+  </div>
 </section>
-<section>
-  <h2>Contact Us</h2>
-  <p>Open: Monday to Saturday, 8am to 6pm<br>Location: Your address here</p>
-  <a class="btn" href="https://wa.me/233000000000">Chat on WhatsApp</a>
-</section>
-<footer>© 2026 My Shop</footer>
+
+<footer>© 2026 CHANGE: Shop Name</footer>
+
+<script>
+function show(cat,btn){
+  document.querySelectorAll('.card').forEach(function(c){
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';
+  });
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');
+}
+</script>
 </body>
 </html>
