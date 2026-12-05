@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHANGE: BELLISH COLLECTIONS</title>
+<title>BELLISH COLLECTIONS</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#121212;color:#fff}
-.top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#0a0a0a;border-bottom:1px solid #333}
-.logo{font-size:1.6rem;font-weight:bold;color:#8fd3a8}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#0a0a0a;border-bottom:1px solid #333;position:sticky;top:0;z-index:5}
+.logo{font-size:1.1rem;font-weight:bold;letter-spacing:1.5px;color:#8fd3a8;white-space:nowrap}
 .icon{background:none;border:0;color:#fff;font-size:1.7rem}
 .search{margin:14px 16px}
 .search input{width:100%;padding:14px;border-radius:10px;border:1px solid #555;background:#0a0a0a;color:#fff;font-size:1rem}
@@ -17,60 +17,79 @@ body{margin:0;font-family:Arial,sans-serif;background:#121212;color:#fff}
 .tabs button.on{border-bottom-color:#8fd3a8}
 h2{margin:22px 16px 10px}
 .row{display:flex;overflow-x:auto;gap:14px;padding:0 16px 8px}
-.card{flex:0 0 220px}
-.pic{background:#fff;border-radius:14px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative}
+.card{flex:0 0 210px}
+.pic{background:#fff;border-radius:14px;aspect-ratio:3/4;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;font-size:5rem}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .tag{position:absolute;left:10px;bottom:10px;background:#eee;color:#222;font-size:.8rem;padding:5px 8px;border-radius:6px}
 .name{margin:10px 0 4px;font-size:1.05rem}
 .sub{color:#bbb;font-size:.9rem}
-.price{font-size:1.5rem;font-weight:bold;margin:6px 0}
+.price{font-size:1.3rem;font-weight:bold;margin:6px 0}
 .buy{display:inline-block;background:#25d366;color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:.9rem}
 #menu{display:none;position:fixed;inset:0;background:#222;overflow:auto;z-index:9}
 #menu .bar{display:flex;align-items:center;padding:14px 16px;background:#0a0a0a;border-bottom:1px solid #444}
 #menu .bar .logo{margin:0 auto}
 #menu a{display:flex;justify-content:space-between;padding:20px 16px;font-size:1.2rem;color:#fff;text-decoration:none;border-bottom:1px solid #2f2f2f}
+#big{display:none;position:fixed;inset:0;background:#000d;z-index:20;align-items:center;justify-content:center}
+#big img{max-width:96%;max-height:92%;border-radius:10px}
 .contact{margin:24px 16px;background:#1d1d1d;border-radius:12px;padding:18px;text-align:center}
 .wa{display:block;background:#25d366;color:#fff;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px}
+.call{display:block;border:1px solid #8fd3a8;color:#8fd3a8;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px}
 footer{text-align:center;color:#888;padding:20px}
 </style>
 </head>
 <body>
 
+<div id="big" onclick="this.style.display='none'"><img id="bigimg" alt=""></div>
+
 <div id="menu">
-  <div class="bar"><button class="icon" onclick="toggleMenu()">✕</button><span class="logo">CHANGE: Shop Name</span></div>
+  <div class="bar"><button class="icon" onclick="toggleMenu()">✕</button><span class="logo">BELLISH COLLECTIONS</span></div>
   <div id="menulist"></div>
 </div>
 
 <div class="top">
   <button class="icon" onclick="toggleMenu()">☰</button>
-  <span class="logo">CHANGE: Shop Name</span>
+  <span class="logo">BELLISH COLLECTIONS</span>
   <span style="width:30px"></span>
 </div>
 
-<div class="search"><input id="q" placeholder="Search for shirt, sneakers, etc." oninput="search(this.value)"></div>
+<div class="search"><input id="q" placeholder="Search tees, shirts, pants..." oninput="search(this.value)"></div>
 <div class="tabs" id="tabs"></div>
 <div id="shop"></div>
 
 <div class="contact">
-  <h3>Visit or Order</h3>
-  <p>CHANGE: Your address here<br>Open: Mon to Sat, 8am to 6pm</p>
+  <h3>Order or Ask a Question</h3>
+  <p>Message us for sizes, prices and delivery.<br>055 123 5260</p>
   <a class="wa" id="wa" href="#">Chat on WhatsApp</a>
+  <a class="call" href="tel:0551235260">Call Us</a>
 </div>
-<footer>© 2026 CHANGE: BELLISH COLLECTIONS</footer>
+<footer>© 2026 BELLISH COLLECTIONS</footer>
 
 <script>
 // ===== CHANGE THESE =====
-var WHATSAPP = "233551235260";   // country code, no leading zero
-var CATS = ["Shirts","Sneakers","Others"];
+var WHATSAPP = "233551235260";
+var CATS = ["T-Shirts","Shirts","Pants"];
+// p = price. Put 0 to show "Ask for price".
 var ITEMS = [
-  {n:"Plain T-Shirt",   c:"Shirts",   p:50,  e:"👕"},
-  {n:"Formal Shirt",    c:"Shirts",   p:90,  e:"👔"},
-  {n:"Polo Shirt",      c:"Shirts",   p:70,  e:"👕"},
-  {n:"Jersey",          c:"Shirts",   p:80,  e:"🎽"},
-  {n:"White Sneakers",  c:"Sneakers", p:200, e:"👟"},
-  {n:"Running Sneakers",c:"Sneakers", p:250, e:"👟"},
-  {n:"High-top Sneakers",c:"Sneakers",p:280, e:"👟"},
-  {n:"Cap",             c:"Others",   p:30,  e:"🧢"},
-  {n:"Socks (pair)",    c:"Others",   p:15,  e:"🧦"}
+  {n:"Purple Face Print Tee",        c:"T-Shirts", p:0, img:"p1.jpg"},
+  {n:"Black & White Wrestling Tee",  c:"T-Shirts", p:0, img:"p2.jpg"},
+  {n:"White Star Print Tee",         c:"T-Shirts", p:0, img:"p3.jpg"},
+  {n:"White & Black Club Tee",       c:"T-Shirts", p:0, img:"p4.jpg"},
+  {n:"Pink & White Wrestling Tee",   c:"T-Shirts", p:0, img:"p5.jpg"},
+  {n:"Black & White Club Tee",       c:"T-Shirts", p:0, img:"p6.jpg"},
+  {n:"Black Angel Flames Tee",       c:"T-Shirts", p:0, img:"p7.jpg"},
+  {n:"Tan Airbrush Tee",             c:"T-Shirts", p:0, img:"p8.jpg"},
+  {n:"Black Airbrush Tee",           c:"T-Shirts", p:0, img:"p9.jpg"},
+  {n:"Red Airbrush Tee",             c:"T-Shirts", p:0, img:"p10.jpg"},
+  {n:"Cream Statue Print Tee",       c:"T-Shirts", p:0, img:"p11.jpg"},
+  {n:"White Angel Flames Tee",       c:"T-Shirts", p:0, img:"p12.jpg"},
+  {n:"Black Statue Print Tee",       c:"T-Shirts", p:0, img:"p13.jpg"},
+  {n:"White Airbrush Tee",           c:"T-Shirts", p:0, img:"p14.jpg"},
+  {n:"White Diamond Lace Shirt",     c:"Shirts",   p:0, img:"p18.jpg"},
+  {n:"White Crochet Lace Shirt",     c:"Shirts",   p:0, img:"p19.jpg"},
+  {n:"Black Diamond Lace Shirt",     c:"Shirts",   p:0, img:"p20.jpg"},
+  {n:"Red Text Print Sweatpants",    c:"Pants",    p:0, img:"p15.jpg"},
+  {n:"Red Rope Track Pants",         c:"Pants",    p:0, img:"p16.jpg"},
+  {n:"Yellow Rope Track Pants",      c:"Pants",    p:0, img:"p17.jpg"}
 ];
 // ========================
 
@@ -87,9 +106,10 @@ function render(){
     if(!list.length) return;
     h+="<h2>"+cat+"</h2><div class='row'>";
     list.forEach(function(i){
-      h+="<div class='card'><div class='pic'>"+i.e+"<span class='tag'>In stock</span></div>"
+      var price = i.p ? "GH₵ "+i.p : "Ask for price";
+      h+="<div class='card'><div class='pic' onclick=\"zoom('"+i.img+"')\"><img src='"+i.img+"' alt='"+i.n+"'><span class='tag'>In stock</span></div>"
        +"<div class='name'>"+i.n+"</div><div class='sub'>Brand new</div>"
-       +"<div class='price'>GH₵ "+i.p+"</div>"
+       +"<div class='price'>"+price+"</div>"
        +"<a class='buy' href='https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("I want the "+i.n)+"'>Order</a></div>";
     });
     h+="</div>";
@@ -100,6 +120,10 @@ function render(){
     t+="<button class='"+(c===current?"on":"")+"' onclick=\"setCat('"+c+"')\">"+c+"</button>";
   });
   document.getElementById("tabs").innerHTML=t;
+}
+function zoom(src){
+  document.getElementById("bigimg").src=src;
+  document.getElementById("big").style.display="flex";
 }
 function setCat(c){
   current=c;
